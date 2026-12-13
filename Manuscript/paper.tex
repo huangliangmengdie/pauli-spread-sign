@@ -1,0 +1,885 @@
+\documentclass[11pt,a4paper]{article}
+\def\fieldname{Quantum information\quad/\quad Finite fields}
+\def\shorttitle{The sign of the Pauli spread correction}
+\input{Manuscript/preamble}
+\hypersetup{pdftitle={The sign of the Pauli spread correction in binary dimension}}
+\newcommand{\K}{\mathcal K}
+\newcommand{\starred}{K^\times}
+\newcommand{\cor}{\mathcal T}
+\newcommand{\ee}{\varepsilon}
+\newcommand{\ff}{\mathcal F}
+\newcommand{\ta}{\mathcal A}
+\newcommand{\UU}{\mathcal U}
+\newcommand{\Tw}{T_{\mathrm{all}}}
+\newcommand{\wh}[1]{\widehat{#1}}
+\begin{document}
+\heading{The sign of the Pauli spread correction\\[3pt] in binary dimension}{A fifteen-square identity, two finite tori and an exact threshold}
+
+\noindent\textbf{Abstract.}
+For the finite-field Pauli measurements in dimension $q=2^n$, we study the
+sum of the signed corrections $3abc-a^2b^2-b^2c^2-c^2a^2$ over binary
+lines in individual commuting classes. This term enters a sharp Shannon
+entropy bound in dimension four. We prove that its sum is nonnegative
+on every pure state exactly when $n\leq2$. The obstruction is a statement
+about the sign of an explicit polynomial, not a restriction on uncertainty
+relations in higher dimensions. We derive a dimension-independent
+identity by grouping a real array according to the products of its indices.
+To find negative states, we pair character families of orders $q-1$ and
+$q+1$. Their spectra sample complementary trace classes of one function
+whose second moment is explicit. Lean~4 formalizes the sign theorem,
+including the case of an exceptional cubic character.
+
+\section{The question}
+Fix a field $K$ of size $q=2^n$, $n\geq1$, and a nontrivial additive
+character $\chi:K\to\{\pm1\}$. Index an orthonormal coordinate frame by
+$K$. Take a unit vector $v\in\C^K$ and use the standard complete family
+of $q+1$ mutually unbiased bases obtained by partitioning the Pauli
+operators into commuting classes \cite{WF,BBRV}. Write $b\in K\cup\{\infty\}$
+for the class and $x\in K$ for the additive label within it. We choose the signs so that
+$P_{b,x}P_{b,y}=P_{b,x+y}$, and write $r_b(x)=\langle v,P_{b,x}v\rangle$.
+In particular $r_b(0)=1$. The inner product is linear in its second slot.
+
+In each class a binary line consists of three distinct labels
+$x,y,x+y$, all nonzero. Evaluate
+\[
+ \ell(a,b,c)=3abc-a^2b^2-b^2c^2-c^2a^2
+\]
+on their three expectations. Let $T(v)$ be the sum of $\ell$ over
+\emph{unordered} lines in all the classes. For $q=4$ there is one line per
+class. In this case the bound
+$H_b\geq 2-\sum_{x\ne0}r_b(x)^2+\ell$ for the Shannon entropy in bits,
+together with $\sum_{b,x\ne0}r_b(x)^2=3$ and $T\geq0$, yields a sharp
+seven-bit inequality \cite{seven}. This raises a specific question.
+Does the sign of the correction survive the passage from one line to a
+whole binary projective space in each class?
+
+\begin{theorem}\label{th:main}
+For every finite-field Pauli system defined below,
+\[
+  \boxed{\quad T(v)\geq0\text{ for every unit }v
+           \quad\Longleftrightarrow\quad n\leq2 .\quad}
+\]
+For $n=1$ the sum is empty. For $n=2$ we give fifteen explicit
+squares for $2T$. In dimension eight a single state makes all nine
+class corrections negative, ruling out every nonzero nonnegative
+weighting of those classes.
+\end{theorem}
+
+This classification concerns the indicated spread of commuting classes.
+No assertion is made for inequivalent spreads or arbitrary complete
+sets of bases. Even within this model, it only rules out a proposed
+sign argument. The minimum measurement entropy can obey stronger
+bounds for other reasons.
+
+\paragraph{Plan of proof.}
+Section~\ref{sec:arrays} gives the grouping identity and the small
+dimensions. Subfield restriction handles $4\mid n$ and $n=6$.
+Sections~\ref{sec:families}--\ref{sec:surfaces} construct two ensembles of
+states and compute their moments. Sections~\ref{sec:transform} and
+\ref{sec:energy} compute the joint Fourier energy. If all the tested
+values of $T$ were nonnegative, symmetry of the character orbits
+would place a smaller upper bound on that energy. This gives the odd
+degrees immediately. In the remaining even degrees a character of
+order three requires a separate argument in Section~\ref{sec:even}.
+
+\section{Measurement conventions and identities}\label{sec:arrays}
+
+For $t\in K$, choose $p_t:K\to\C$ with
+\[
+ p_t(0)=1,\qquad p_t(x+y)=p_t(x)p_t(y)\chi(txy).
+\]
+In particular $p_t(x)^2=\chi(tx^2)$. For existence write
+$\chi(x)=(-1)^{\lambda(x)}$, choose a binary basis $e_j$ and put
+$p_t(x)=i^{\sum_j x_j B_{jj}+2\sum_{j<k}x_jx_kB_{jk}}$,
+where $B_{jk}=\lambda(te_je_k)$ and $x_j,B_{jk}$ are lifted to bits.
+Use the operators
+\begin{equation}\label{eq:ops}
+ (P_{\infty,x}v)_i=\chi(xi)v_i,\qquad
+ (P_{t,x}v)_i=p_t(x)\chi(txi)v_{i+x}.
+\end{equation}
+They are Hermitian involutions. Each class is an additive representation.
+With just one copy of the identity they are an orthogonal basis of
+matrix space with squared Hilbert--Schmidt norm $q$. Indeed a nonzero
+shift has trace zero and a nonconstant character sums to zero.
+The projectors $q^{-1}\sum_x\chi(jx)P_{b,x}$ have trace one, are
+orthogonal within a class, and have cross trace $1/q$ across classes.
+The corresponding amplitude vectors are $v^\infty=v$ and
+\[
+ v^t_j=q^{-1/2}\sum_i\chi(ji)p_t(i)v_i .
+\]
+Thus $r_b(x)=\sum_j\chi(jx)|v^b_j|^2$. Changing the refinement
+multiplies $r_b$ by a character, preserving every line term. Replacing
+$\chi$ by $\chi(c\,\cdot)$ for $c\ne0$ permutes finite slopes and
+rescales vertical labels, again preserving $T$. We may therefore
+use the absolute trace character whenever convenient.
+
+We include $x=0$ in the following real sums.
+\begin{align*}
+ D_b&=\sum_{x,y} r_b(x)r_b(y)r_b(x+y)-\Big(\sum_x r_b(x)^2\Big)^2,
+ &G_b&=\sum_x r_b(x)^2(1-r_b(x)^2),\\
+ D&=\sum_b D_b, &G&=\sum_b G_b .
+\end{align*}
+In probability coordinates $D_b=q^2(\sum_j |v^b_j|^6-
+(\sum_j |v^b_j|^4)^2)$. It is a variance. In $D_b-G_b$ the terms
+with $x=y$ cancel and those with $xy=0$ vanish. The six ordered
+pairs per line give
+\begin{equation}\label{eq:T}
+  2T=D-G.
+\end{equation}
+
+\subsection{An identity in every binary dimension}
+For $w\in\C^K$ and $k\ne0$ put
+\begin{align*}
+ C_w(x,z)&=\sum_i\chi(zi)\overline{w_i}\,w_{i+x},\\
+ E_k(x,z)&=\im\big(C_w(x,z)\overline{C_w(x,z+k)}\big),\\
+ M_{w,k}(a,b)&=\tfrac12\sum_z\chi(bz/k)\,E_k(a/k,z).
+\end{align*}
+All entries of $M$ are real quartics. Write $\ta=\{a:\chi(a)=-1\}$.
+The matrix is symmetric and supported on $\ta\times\ta$. Indeed
+$E_k(x,z+k)=-E_k(x,z)$ forces the second support condition. With
+$x=a/k,y=b/k$, Fourier orthogonality gives
+\[
+ M_{w,k}(a,b)=\tfrac q2\,\im\sum_i\chi(ki)
+ w_i\overline{w_{i+x}}\overline{w_{i+y}}w_{i+x+y}.
+\]
+This is symmetric in $x,y$. For a matrix so supported define
+\[
+ \ff(M)=\sum_{h\in\starred}
+          \left(\sum_{ab=h}M(a,b)\right)^2,\qquad
+ \mathcal P(M)=\sum_{a,b} M(a,b)^2 .
+\]
+The inner sum counts ordered pairs.
+\begin{proposition}\label{prop:group}
+For a unit $v$ one has
+\[
+ q^2 D=8\sum_{b,k\ne0}\ff(M_{v^b,k}),\qquad
+ q^2 G=8\sum_{b,k\ne0}\mathcal P(M_{v^b,k}).
+\]
+Here and below the index $b$ runs through \emph{all} $q+1$ classes.
+Only the restriction $k\ne0$ is intended.
+\end{proposition}
+\begin{proof}
+For any vector $u$ with $\langle u,v\rangle$ real,
+\[
+ 2\sum_{P}\big(\im\langle u,Pv\rangle\big)^2
+     =q\big(\|u\|^2-\langle u,v\rangle^2\big).
+\]
+This is Parseval for the Hermitian matrix
+$(vu^\dagger-uv^\dagger)/(2i)$ in the Pauli basis. Use $u=\sum_x
+r_a(x)P_{a,x}v$ to obtain $q D_a$ on the right. Use
+$u=r_a(x)P_{a,x}v$ and then sum over $x$ to obtain $qG_a$.
+The imaginary part for $P=I$ is zero.
+
+Fix the target class $b$ of $P$. The map $v\mapsto v^b$ takes $b$
+to the vertical class and permutes the other classes, up to label signs
+and reindexing. Indeed multiplication by $p_b$ shifts a finite slope
+$t$ to $t+b$ by \eqref{eq:ops}, and the normalized Walsh transform
+interchanges the displacement and frequency coordinates. Signs of
+the source cancel between $r_a(x)$ and $P_{a,x}$, and the target sign
+disappears on squaring. For $w=v^b$, the contribution before squaring
+at target $P_{\infty,k}$ from source $(t,x)$ is
+\[
+ r_t(x)\im\langle P_{t,x}w,P_{\infty,k}w\rangle
+ =E_k(x,tx),
+\]
+where the expectation now uses $w$. The vertical source and $x=0$
+give zero. For $D$, the sum in $x$ occurs inside the square. Its Walsh
+transform in $t$, at $u$, is $2\sum_{ab=k^2u}M_{w,k}(a,b)$ by $z=tx$.
+Thus the sum over $t$ of the squares is $4\ff(M_{w,k})/q$.
+For $G$ we sum the separate squares in $x$ and use Parseval in $z$,
+giving $4\mathcal P(M_{w,k})/q$. Summing the two frame identities proves
+the formulas.
+\end{proof}
+
+When $q=4$ the two active elements $a,b$ have three distinct products
+$a^2,b^2,ab$. Thus $\ff-\mathcal P=2M(a,b)^2$, and
+\[
+ \boxed{2T(v)=\sum_{\text{five classes }c}\ \sum_{k\ne0} M_{v^c,k}(a,b)^2 .}
+\]
+Already for $q=8$ different unordered pairs can have the same product.
+Cross terms of either sign are then possible. A matrix calculation
+alone does not guarantee a counterexample from a pure state.
+
+\subsection{A different nonnegative completion}
+For comparison, include all unordered pairs of distinct commuting
+nonidentity Paulis, also those in different classes. For each pair take
+$r_P r_Q\langle PQ\rangle-r_P^2r_Q^2$ and denote the total by $\Tw$.
+Retaining only within-class pairs recovers $T$. In the larger sum,
+\[
+ 4\Tw=(q-2)G.
+\]
+Indeed expand $\rho=vv^\dagger=q^{-1}\sum_Q r_Q Q$, with identity
+included once. For fixed $P$, one gets
+$\sum_Qr_Q\re\langle Pv,Qv\rangle=q r_P$ and
+$\sum_Q s(P,Q)r_Q^2=q r_P^2$ by taking
+$\Tr(\rho P\rho P)$, where $s$ is the commutation sign.
+The real parts vanish on anticommuting pairs. Since $\sum_Q r_Q^2=q$,
+inserting $(1+s)/2$ for the commuting restriction and removing $Q=P$
+leaves $(q/2-1)r_P^2(1-r_P^2)$. The identity term is zero.
+Sum over $P$ and divide by two.
+
+\subsection{Small counterexamples and restriction}\label{sec:small}
+For a subfield $E\subset K$, let $\iota v$ denote extension of a vector
+by zeros and set $l=|K|/|E|$. Then
+\begin{equation}\label{eq:lift}
+ G_K(\iota v)=lG_E(v),\qquad
+ T_K(\iota v)=l\big(T_E(v)+\tfrac{l-1}2 D_{\infty,E}(v)\big).
+\end{equation}
+Indeed finite-class expectations vanish at shifts outside $E$. At
+shifts in $E$, the restricted modulation on $E$ corresponds to a
+unique slope in $E$, and every slope occurs $l$ times by character
+duality. The two phase lifts differ by an additive character on $E$.
+Vertical expectations factor through the same additive quotient.
+Thus $D_\infty$ scales by $l^2$, $G_\infty$ by $l$, and the finite
+parts of both sums by $l$.
+
+In the next examples we label polynomial-basis elements by the binary
+expansion of an integer, low bit first, and take $\chi$ to be $-1$
+on odd labels. Use moduli $X^3+X+1$ and $X^4+X+1$, respectively.
+Vectors displayed before normalization are divided by their Euclidean
+norms. For $q=8$ the vector
+\[
+ (2i,1,1-i,1+i,2-2i,-2+2i,3,0)
+\]
+has squared norm 34. In order $\infty,0,\ldots,7$ the class corrections
+are $-1/83521$ times
+\[
+ (7072,7716,1086,7716,1086,3366,448,3366,448).
+\]
+In particular $T=-32304/83521$ and no nonzero nonnegative weighting
+of the classes works. Another vector over the same labels,
+\[
+ (1-5i,-i,-1+5i,-i,-5+2i,4-4i,-5-i,1),
+\]
+gives $(T,D_\infty)=(-7929114,1701120)/25411681$, so \eqref{eq:lift}
+with $l=8$ gives a negative example in dimension 64.
+
+For $q=16$ take
+\[
+\begin{split}
+ (0,&3+4i,5i,-5,-3+4i,-5i,-5,3-4i,\\
+   &-4+3i,4+3i,-5i,-3-4i,-4-3i,4+3i,4-3i,5).
+\end{split}
+\]
+The fifteen nonzero entries have modulus five. Thus $D_\infty=0$,
+and direct substitution gives $T=-402393328/2197265625$.
+Equation~\eqref{eq:lift} gives all degrees divisible by four. All
+three finite calculations are reproducible in Gaussian integers by
+\lean{Verification/binary\_examples.py} and independently in Lean.
+It remains to handle odd $n\geq3$ and $n\equiv2\bmod4$ with $n\geq10$.
+We give one argument covering the odd degrees, including $n=3$ again.
+
+\section{Two ensembles of pure states}\label{sec:families}
+From here on $\chi(x)=(-1)^{\Tr_{K/\F_2}(x)}$,
+$\ee=\chi(1)=(-1)^n$, $N=q-1$, and $M=q+1$. A sum with a star on
+its variables omits zero in each indicated field variable. We repeatedly
+use the fact that $u^2+u=h$ has $1+\chi(h)$ solutions, since the
+linear map on the left has kernel $\{0,1\}$ and image the trace-zero
+hyperplane.
+
+\subsection{Split characters}
+For each nontrivial character $\rho$ of $\starred$, extend $\rho$ by
+zero at the origin, and use $v_i=\rho(i)/\sqrt N$. Set
+\[
+ \phi(u)=\frac{u+1}{u},\qquad
+ g(u)=\rho(\phi(u))\ \ (u\ne0,1),\qquad g(0)=g(1)=0,\qquad
+ F(z)=\sum_u g(u)\chi(zu).
+\]
+For $x\ne0$ direct substitution in \eqref{eq:ops}, putting $i=xu$, gives
+\begin{equation}\label{eq:splitr}
+ r_{\infty}(x)=-1/N,\qquad r_t(x)=p_t(x)F(tx^2)/N.
+\end{equation}
+
+\subsection{Nonsplit characters}
+Fix $\nu$ with $\chi(\nu)=-1$, write $Q(t)=t^2+t+\nu$, and use
+the group $\UU=K\cup\{\infty\}$ with identity $\infty$ and finite product
+\[
+ t\oplus u=\frac{tu+\nu}{t+u+1}
+\]
+understood as $\infty$ for zero denominator. These are the classes of
+$t+\theta$ in $\F_{q^2}^{\times}/\starred$, where $\theta^2+\theta+\nu=0$.
+Hence the group is cyclic of order $M$, inverse is $t+1$, and squaring
+sends $t$ to $t^2+\nu$. For a nontrivial character $\rho$ of this group,
+set $g(u)=\rho(u)$ for finite $u$ and define $F$ by the same Walsh
+sum. In both ensembles,
+\begin{equation}\label{eq:g}
+ F(0)=-1,\qquad g(u+1)=\overline{g(u)},\qquad
+ \overline{F(z)}=\chi(z)F(z),\qquad \sum_u g(u)^2=-1.
+\end{equation}
+These follow from character orthogonality and the odd group orders.
+
+We construct the nonsplit states explicitly. For $a=(x,z), b=(y,w)$
+set
+\[
+ B(a,b)=xy+xw+\nu zw,\quad L(a)=B(a,a),\quad
+ (W_a v)_i=p_1(x)p_\nu(z)\chi(zi)v_{i+x}.
+\]
+Here $L(a)=0$ only for $a=0$. The multiplication, adjoint and trace
+are
+\[
+ W_aW_b=\chi(B(a,b))W_{a+b},\qquad
+ W_a^\dagger=\chi(L(a))W_a,\qquad \Tr W_a=q\1_{a=0}.
+\]
+Define $R_\infty=I$ and $R_t=-q^{-1}\sum_a\chi(tL(a))W_a$.
+
+\begin{lemma}\label{lem:proj}
+The matrices $R_t$ form a unitary representation of $\UU$. For nontrivial
+$\rho$, $M^{-1}\sum_{t\in\UU}\rho(t)R_t$ is a rank-one orthogonal
+projector.
+\end{lemma}
+\begin{proof}
+The adjoint of $R_t$ is $R_{t+1}$. In $R_tR_u$ the coefficient of
+$W_c$ is
+\[
+ q^{-2}\chi(uL(c))\sum_a\chi\big(sL(a)+u(B(a,c)+B(c,a))+B(a,c)\big),
+ \qquad s=t+u+1 .
+\]
+For $s\ne0$, translate $a$ by
+$s^{-1}(u c_1+\nu c_2,c_1+(u+1)c_2)$.
+Its norm under $L$ is $Q(u)L(c)/s^2$. This removes the linear term,
+and $\sum_a\chi(sL(a))=-q$: the sum in $x$ forces
+$z=1/\sqrt{s}$, leaving $\chi(\nu)=-1$. Since $u+Q(u)/s=(tu+\nu)/s$,
+the product is $R_{t\oplus u}$. For $s=0$ the linear form vanishes
+identically precisely when $c=0$, as the corresponding determinant is
+$Q(u)\ne0$. The product is then the identity. The character average
+is self-adjoint and idempotent by multiplication and inversion in the
+group. It has trace $(q+1)/M=1$, using $\Tr R_t=-1$ for finite $t$.
+\end{proof}
+
+Let $v$ span the range of this projector, with norm one. For $a\ne0$,
+taking its trace against $W_a^\dagger$ gives $-F(L(a))/M$. The
+label $a_b(x)$ is $(x,bx)$ for finite $b$ and $(0,x)$ at infinity.
+Write $d_b=L(a_b(1))\ne0$, and $p_\infty(x)=1$. Then
+\begin{equation}\label{eq:ur}
+ r_b(x)=-\omega_b(x)F(d_bx^2)/M\quad (x\ne0),\qquad
+ \omega_b(x)=\ol{p_b(x)}p_1(a_1)p_\nu(a_2),\quad a=a_b(x).
+\end{equation}
+Indeed $P_{b,x}=\omega_b(x)W_a^\dagger$.
+The phase $\omega_b$ has the same refinement law as $p_{d_b}$,
+since the product of the three polar factors is $\chi(d_bxy)$.
+
+\section{Computing the two corrections}\label{sec:surfaces}
+Write $s_b=\sum_{x\ne0}r_b(x)^2$, $V=\sum_b s_b^2$,
+$J_4=\sum_{b,x\ne0} r_b(x)^4$, and
+$J_3=\sum_b\sum_{xy(x+y)\ne0}r_b(x)r_b(y)r_b(x+y)$.
+Then $2T=J_3-V+J_4$ by the line formula. For the two families define
+$T_s(\rho)$ and $T_u(\rho)$ using \eqref{eq:splitr} and \eqref{eq:ur}.
+Put
+\[
+ e(u,v,w)=uv+vw+wu+u+v+w+1 .
+\]
+Define two real functions on the respective groups by
+\begin{align*}
+ S_s(m)&=\sum_{\substack{u,v,w\notin\{0,1\}\\
+             \phi(u)\phi(v)\phi(w)=m}}\chi(e(u,v,w)),\\
+ S_u(m)&=\sum_{\substack{u,v,w\in K\\ u\oplus v\oplus w=m}}\chi(e(u,v,w)).
+\end{align*}
+For either group write $\mathcal S(\rho)=\sum_m\rho(m)S(m)$, adding the
+same subscript as on $S$.
+\begin{proposition}\label{prop:T}
+For nontrivial characters one has
+\begin{align}
+ 2T_s(\rho)&=-\frac{q(q^3-9q^2+19q-1)}{N^3}
+                  +\frac q{N^2}\mathcal S_s(\rho),\label{eq:Ts}\\
+ 2T_u(\rho)&=-\frac q{M^2}\big(q^2+1+\mathcal S_u(\rho)\big).\label{eq:Tu}
+\end{align}
+\end{proposition}
+
+\begin{proof}
+\textit{Second powers.} In the split case $s_\infty=s_0=1/N$.
+At other slopes, $x\mapsto tx^2$ permutes $K$ and Parseval gives
+$s_t=(q(q-2)-1)/N^2=1-2/N^2$. In the nonsplit case each
+$s_b=(q^2-1)/M^2=N/M$. Thus
+\[
+ V_s=2/N^2+N(1-2/N^2)^2,\qquad V_u=N^2/M.
+\]
+
+\textit{Fourth powers.} For either $g$, put
+$C(l)=\sum_u g(u)\overline{g(u+l)}$. Then
+$\sum_z |F(z)|^4=q\sum_l |C(l)|^2$. In the split case
+$C(0)=q-2$ and $C(1)=-1$. For $l\ne0,1$ set $h=l/(1+l)^2$. We get
+\[
+ C(l)=A(h)-1,\qquad A(h)=\sum_{m\ne0,1}\rho(m)\chi(h/(m+1)).
+\]
+In fact the ratio $\phi(u)/\phi(u+l)=1+l/(u(u+l+1))$ takes
+a given $m\ne0,1$ exactly $1+\chi(h/(m+1))$ times among nonzero
+terms. As $l$ varies, $h$ runs twice over the nonzero trace-zero elements.
+The Walsh coefficients of $A(h)-1$ in the expansion in $\chi(hr)$
+are $-1$ at $r=0$, zero at $r=1$, and $\rho(m)$ at $r=1/(m+1)$.
+Their squared norm is $N$ and their inner product with their translate
+by $1$ is $-1$, since translation replaces $m$ by $m^{-1}$.
+It follows that
+$\sum_h(1+\chi(h))|A(h)-1|^2=q(N-1)$.
+Removing the term at zero subtracts $8$. Hence
+$\sum_z |F(z)|^4=q(2N(N-1)-7)$.
+
+In the nonsplit case $C(0)=q$ and $C(1)=-1$. For $l\ne0,1$,
+\[
+ C(l)=-1+\chi\big(\nu/(l+1)^2\big)F(h).
+\]
+Indeed $u\oplus(u+l+1)=(u^2+(l+1)u+\nu)/l$, so the same
+quadratic root count applies. Pair $l$ with $1/l$. They have the same
+$h$ and opposite character signs. By \eqref{eq:g},
+$\sum_h |F(h)|^2=q^2$ and $\sum_h\chi(h)|F(h)|^2=\sum_h F(h)^2=-q$.
+Thus $\sum_{l\ne0,1}|C(l)|^2=q-2+q^2-q-2$, giving
+$\sum_z |F(z)|^4=q(2q^2-3)$. Accounting for the zero arguments in
+\eqref{eq:splitr} and \eqref{eq:ur}, we obtain
+\[
+ J_{4,s}=\frac{1+q(2N(N-1)-7)}{N^3},\qquad
+ J_{4,u}=\frac{q(2q^2-3)-1}{M^3}.
+\]
+
+\textit{Third powers.} Put $y=\lambda x$, $\lambda\ne0,1$. The product
+of the three phases is $\chi(z(1+\lambda+\lambda^2))$, where $z=tx^2$
+or $d_bx^2$. In either case consider the sum
+\[
+ \sum_{\lambda\ne0,1}\sum_z
+ \chi(z(1+\lambda+\lambda^2))F(z)F(\lambda^2z)F((1+\lambda)^2z).
+\]
+Expand the transforms with variables $u,v,w$. Summing in $z$ gives
+$q$ times the number of allowed roots of
+$(v+w+1)\lambda^2+\lambda+(u+w+1)=0$. This number is
+\[
+ 1+\chi(e(u,v,w))-\1_{u+w=1}-\1_{v+w=1}-\1_{u+v=1}.
+\]
+The middle exclusion corrects the linear case, and the others remove
+zero and one. Here $\chi(w^2)=\chi(w)$. The constant term contributes
+$-1$ after summing against $g(u)g(v)g(w)$. Each exclusion contributes
+$\sum |g|^2$, by \eqref{eq:g}. The remaining term is $\mathcal S(\rho)$.
+For the split family add the vertical contribution $-(N-1)/N^2$.
+For the nonsplit family delete the $z=0$ contribution $-(q-2)$ and
+include the minus sign in \eqref{eq:ur}. Thus
+\begin{align*}
+ J_{3,s}&=\big(q(3N-4+\mathcal S_s(\rho))-(N-1)\big)/N^2,\\
+ J_{3,u}&=-\big(q(3q-1+\mathcal S_u(\rho))+(q-2)\big)/M^2 .
+\end{align*}
+Combining the three calculations proves the proposition.
+\end{proof}
+
+\subsection{A common one-variable sum}
+For $h\ne0$ put
+\[
+ \K(a)=\sum_{x\ne0}\chi(x+a/x),\qquad
+ W(h)=\sum_{z\ne0}\chi(b_z)\K(zb_z^3),\qquad b_z=1+z+h/z.
+\]
+In particular $\K(0)=-1$.
+\begin{lemma}\label{lem:surfaces}
+The two functions satisfy the following identities.
+\begin{align*}
+ S_s(1)&=(q-2)(q-3), &\sum_m S_s(m)&=q^2-6-2\ee,\\
+ S_u(\infty)&=-q(q-1), &\sum_m S_u(m)&=q^2,\\
+ S_s((k+1)/k)&=6-q+W(k^2+k) && (k\ne0,1),\\
+ S_u(k)&=q-W(Q(k)) && (k\in K).
+\end{align*}
+\end{lemma}
+\begin{proof}
+For the split product set $(X,Y,Z)=(\phi(u),\phi(v),\phi(w))$.
+Then $e=(m+1)/((1+X)(1+Y)(1+Z))$ on $XYZ=m$.
+For $m=1$ all terms equal one and the count follows. For the nonsplit
+product, the coefficient of $\theta$ in
+$(u+\theta)(v+\theta)(w+\theta)$ is $e+\nu$. At the identity the sign
+is therefore $-1$, with $q(q-1)$ possibilities since $v=u+1$ must
+be excluded. For the totals sum first in $w$. Without exclusions,
+$u+v=1$ is forced and the remaining signs equal one. For the split
+sum take $u,v\ne0,1$, obtaining $q(q-2)$ before deleting $w=0,1$.
+The deleted signs are $\chi((u+1)(v+1))$ and $\chi(uv)$. Each of
+their sums is $-(q-2)+(1+\ee)$, by summing over the first variable.
+
+For $m\ne1$ the split contribution from $X=m$ is $q-2$. Otherwise
+write $t=m/X$, so $t\ne0,1,m$ and $YZ=t$. Put
+$U=(Y+1)/(Y+t)$, which runs over $K\setminus\{0,1,1/t\}$.
+With $b=(m+1)t/((m+t)(t+1))$ the argument of $\chi$ is
+\[
+ \frac{(m+1)tY}{(m+t)(Y+1)(Y+t)}
+       = b\left(1+\frac{tU+1/U}{1+t}\right).
+\]
+The two omitted nonzero terms each have sign one. The inner sum
+is $\chi(b)\K(b^2t/(1+t)^2)-2$. Write $k=1/(1+m)$ and
+$z=1/(1+t)+k$. Then $h=k^2+k$, $b=b_z$ and
+$b^2t/(1+t)^2=zb^3$. Now $z$ skips $0,k,k+1$ and the two omitted
+nonzero summands in $W$ are both $-1$. This gives $6-q+W(h)$.
+
+For $S_u(k)$ the term $u=k$ forces $w=v+1$ and contributes $q$.
+For $u\ne k$ put $h=Q(k)$, $z=h/(u+k)$ and $r=k+z$.
+The remaining product condition $v\oplus w=r$ is equivalent to
+$(v+r)(w+r)=Q(r)$. Write $v=r+y$, $w=r+Q(r)/y$ with $y\ne0$.
+Then $Q(r)=zb_z$ and $e=\nu+b_z(1+y+Q(r)/y)$.
+As $b_z\ne0$, summing gives $-\chi(b_z)\K(zb_z^3)$, as required.
+\end{proof}
+
+\section{Complementary trace classes}\label{sec:transform}
+Introduce
+\begin{align*}
+ \mathcal L(h)&=\sum_{r,y\ne0}\chi\big(hr+1/r+y+h(r+1/r)/y\big),\\
+ \mathcal M(h)&=\sum_{x,y\ne0}\chi\big(x+h/x+y+h^2/(xy)\big),\qquad
+ X(h)=\mathcal M(h)-q .
+\end{align*}
+A sum indexed by two nonzero variables here excludes zero for both.
+The next computation explains why two rather different families of
+states can be studied with a single second moment.
+
+\begin{lemma}[Binary Kloosterman identity]\label{lem:hz}
+For $k\ne0,1$, put $h=k(k+1)$ and $F_k=\K(k^2h)$. Then
+\[
+ \K(k^2h)=\K((k+1)^2 h),\qquad
+ \mathcal M(h)=F_k^2 .
+\]
+\end{lemma}
+\begin{proof}
+The first equation is the Helleseth--Zinoviev identity
+\cite[Thm.~3(1)]{QX}. We give the elementary proof used for verification.
+Setting $x=k^2y^2$ in $\K(k^2h)$ gives $\sum_{y\ne0}\chi(kH(y))$,
+where $H(y)=y+1/y+1/y^2$ preserves absolute trace. The map permutes
+the trace-one hyperplane. Indeed if $H(z)=H(y)$, removing the root
+$z=y$ from the cubic leaves
+\[
+ z^2+(1/y+1/y^2)z+1/y=0.
+\]
+For $y=1$ there is only the original root. Otherwise the trace of
+$y^3/(y+1)^2=y+1/(y+1)+1/(y+1)^2$ is one when $y$ has trace one,
+so the quadratic has no root. Hence the difference for $k$ and
+$k+1$ is twice the sum of $\chi(ky)$ over the trace-one hyperplane,
+which vanishes for $k\ne0,1$.
+
+For $a\ne b$, substituting the second summation variable $tx$ in
+$\K(a)\K(b)$ gives $\sum_{t\ne0}\K(a+b+at+b/t)$. At $t=1$
+the inner sum is $-1$ since $a+b\ne0$. With $a=k^2h$,
+$b=(k+1)^2h$, replace $t$ by $(k+1)t/k$ to get
+$\sum_{t\ne0}\K(h+h^2(t+1/t))$. For fixed $x$ the sum in $t$
+after opening this last Kloosterman sum gives
+$\chi(x+h/x)\K((h^2/x)^2)$. Since $\K(u^2)=\K(u)$ by Frobenius,
+we obtain $\mathcal M(h)$.
+\end{proof}
+
+\begin{proposition}\label{prop:joint}
+For $h\ne0$ we have
+\[
+ W(h)=\ee\mathcal L(h)-q,\qquad
+ \mathcal L(h)-\mathcal M(h)=q\big(\ee\chi(h)+\ee-1\big).
+\]
+In particular
+\begin{align}
+ S_s((k+1)/k)&=6+\ee X(k^2+k) &&(k\ne0,1),\label{eq:splitX}\\
+ S_u(k)&=2q-\ee X(Q(k)) &&(k\in K).\label{eq:torX}
+\end{align}
+\end{proposition}
+\begin{proof}
+For the first identity substitute $x=zb_z t^2$ in the Kloosterman sum
+for $W$, using $\chi(b_z^2/t^2)=\chi(b_z/t)$. If $b_z=0$, the resulting
+sum would equal $q-1$ instead of $-1$. There are $1+\chi(h)$ such
+values of $z$. Thus
+\[
+ W(h)+q(1+\chi(h))=\sum_{z,t\ne0}\chi\big(b_z(1+zt^2+1/t)\big).
+\]
+Modulo terms of trace zero the argument on the right is
+\[
+ 1+ht^2+1/t^2+\frac{(t+1)^3}{t}z+\frac{h(1+1/t)}{z}.
+\]
+The two coefficients of $z,1/z$ have product $h(t^2+1/t^2)$ and
+vanish together only at $t=1$. Summing in $z$ and setting $r=t^2$
+therefore gives $\ee\mathcal L(h)+q\chi(h)$.
+
+For the second identity, write the sums as $\sum_w\chi(hw)L_w$ and
+$\sum_w\chi(hw)M_w$. The coefficients are given in this table.
+\[
+\begin{array}{c|cc}
+ w& L_w & M_w\\ \hline
+ 0 & \ee(q-2) & q-1\\
+ 1 & \ee(q-3) & -\ee-1\\
+ w\ne0,1 & \chi(1/w)\K((1+w)^3/w^4)-2\ee
+          & \chi(1/w)\K((1+w)/w^4)-1 .
+\end{array}
+\]
+Here are the changes of variables including the missing terms. For
+$\mathcal M$ use $w=1/x+1/\sqrt{xy}$, which is legitimate under the
+trace. When $w=0$, $x=y$. Otherwise $t=1+wx\ne0,1$ and
+$y=x/t^2$. Modulo trace-zero terms, $x+y$ is
+$1/w+t^2/w^2+(1+w)/(w^2t^2)$. The missing $t=1$ has sign one.
+For $\mathcal L$ group by $w=r+(r+1/r)/y$. At $w=0$ we have
+$y=1+1/r^2$ for $r\ne0,1$. At $w=1$ the term $r=1$ contributes
+$-\ee$ and the remaining $r$ have $y=1+1/r$. Otherwise put
+$t=1+w/r$. Then
+\[
+ 1/r+y=1/w+(1+w)t/w^2+(1+w)^2/(w^2t),
+ \qquad t\notin\{0,1,1+w\}.
+\]
+The two missing nonzero signs are $\ee$. This proves the table.
+By Lemma~\ref{lem:hz} at $k=1/w$, the difference $L_w-M_w$ equals
+$1-2\ee+q(\ee-1)\1_{w=0}+q\ee\1_{w=1}$. Transforming at $h\ne0$
+removes the constant. Substituting in Lemma~\ref{lem:surfaces} proves
+\eqref{eq:splitX} and \eqref{eq:torX}.
+\end{proof}
+
+\section{A joint second moment}\label{sec:energy}
+Write $A_0=\{h\ne0:\chi(h)=1\}$ and $A_1=\{h:\chi(h)=-1\}$.
+Each element of $A_0$ occurs twice as $k^2+k$ for $k\ne0,1$.
+Each element of $A_1$ occurs twice as $Q(k)$ for $k\in K$.
+Consequently the totals in Lemma~\ref{lem:surfaces} give
+\begin{equation}\label{eq:meansX}
+ 2\sum_{A_0}X=-\ee q-2,\qquad 2\sum_{A_1}X=\ee q .
+\end{equation}
+Extend $F_k=\K(k^3(k+1))$ to every $k$ and put $B_k=\chi(k)F_k$.
+By Lemma~\ref{lem:hz},
+\[
+ E:=\sum_{k\ne0,1} B_k^2=q^2-(2+\ee)q-2 .
+\]
+From the table in Proposition~\ref{prop:joint},
+\[
+ X(h)=\sum_w\chi(hw)R_w,\qquad
+ R_0=-1,\qquad R_w=B_{1/w}-1\quad(w\ne0).
+\]
+Because $X(0)=1-q$, we have $\sum_{k\ne0}B_k=1$. Also $B_1^2=1$.
+Applying Parseval and then deleting $h=0$ gives the exact identity
+\begin{equation}\label{eq:joint}
+ \sum_{h\ne0}X(h)^2=q(E+q-1)-(q-1)^2=qE+N .
+\end{equation}
+
+\subsection{What nonnegativity would imply}
+Define weights $w_s(\rho)=T_s(\rho)/N$ and $w_u(\rho)=T_u(\rho)/M$ on
+nontrivial characters, setting each trivial weight to zero. Write
+$f_s(m)=\sum_\rho w_s(\rho)\ol{\rho(m)}$ and use the same convention
+for $f_u$. Define
+\begin{align*}
+ A&=\frac{q(3q^3-19q^2+28q-2+2\ee N)}{2N^4},&
+ C&=\frac{q^2(q-2)}{2M^3},\\
+ b&=-\frac{2q^2-13q+1-2\ee N}{N^2},&
+ d&=-\frac{2q-1}{M}.
+\end{align*}
+Fourier inversion in Proposition~\ref{prop:T}, with the trivial
+coefficient deleted, now yields
+\begin{align}
+ f_s(1)&=A,& f_s((k+1)/k)&=\frac q{2N^2}\big(\ee X(k^2+k)+b\big),
+                    \quad k\ne0,1,\label{eq:fs}\\
+ f_u(\infty)&=C,& f_u(k)&=\frac q{2M^2}\big(\ee X(Q(k))+d\big).
+                    \label{eq:fu}
+\end{align}
+For example, for the split family write $2T_s=L+q\mathcal S_s/N^2$
+with $L$ the first term of \eqref{eq:Ts}. Then
+$2f_s(m)=L(\1_{m=1}-1/N)+q(S_s(m)-\sum_j S_s(j)/N)/N^2$.
+The nonsplit formula follows by the same substitution in \eqref{eq:Tu}.
+Both transforms are real. Also $X(h^2)=X(h)$ by squaring the
+summation variables. Because $Q(k^2+\nu)=Q(k)^2$, both transforms
+are invariant under group squaring. Their weights are consequently
+constant on the orbits generated by inversion and squaring.
+
+Let $z_s=\sum_\rho w_s(\rho)^2$ and $z_u=\sum_\rho w_u(\rho)^2$.
+For $m>0$ define
+\[
+ J(m,a,z)=\frac{2m^4}{q^2}(mz-a^2).
+\]
+Squaring \eqref{eq:fs}--\eqref{eq:fu}, summing off the identities, and
+using Parseval on both groups gives
+\begin{align}
+ Z&:=qE+N+\ee b(-\ee q-2)+\ee d(\ee q)+(q/2-1)b^2+(q/2)d^2
+ \nonumber\\
+ &=J(N,A,z_s)+J(M,C,z_u).\label{eq:Z}
+\end{align}
+Indeed each trace class occurs twice and the first two moments are
+\eqref{eq:meansX} and \eqref{eq:joint}.
+
+Suppose now that $T$ is nonnegative on every state in the two
+ensembles. On an orbit of size at least $r$, nonnegative equal
+weights with sum $a$ have square sum at most $a^2/r$.
+The bound still holds on a union of such orbits since the orbit
+sums are nonnegative. In either odd-order group a nontrivial orbit
+has size at least two, at least four unless the character has order
+three, and at least six unless it has order three or five. To see the
+last assertion compare the six exponents $\pm1,\pm2,\pm4$ modulo
+the character order.
+
+\subsection{Odd degrees}
+If $n\geq3$ is odd, $N$ is divisible by neither three nor five.
+Thus $z_s\leq A^2/6$ and $z_u\leq C^2/2$. But for $\ee=-1$ substitution
+and simplification give
+\[
+ Z-J(N,A,A^2/6)-J(M,C,C^2/2)
+ =\frac{q^2(q-2)(75q^3-362q^2+329q+658)}{6N^3 M}>0 .
+\]
+The last sign holds for $q\geq8$. This contradicts \eqref{eq:Z}, since
+$J$ is increasing in its last variable.
+
+\section{The exceptional cubic character}\label{sec:even}
+It remains to consider $n\equiv2\bmod4$ and $n\geq10$. Thus $q\geq1024$,
+$\ee=1$, $3\mid N$, $5\nmid N$ and $3\nmid M$. The two characters of
+order three on $\starred$ are $\theta,\ol\theta$. Denote their combined
+weight by $x$. We continue to assume all weights nonnegative. Then
+\begin{equation}\label{eq:caps}
+ z_s\leq x^2/2+(A-x)^2/6,\qquad z_u\leq C^2/4.
+\end{equation}
+
+\begin{lemma}\label{lem:forced}
+One must have $x>6/7+8/q$.
+\end{lemma}
+\begin{proof}
+Subtract the right side of \eqref{eq:Z} with both caps from $Z$,
+and call this function $\Delta(x)$. It must be nonpositive. But it
+is concave, and positive at both endpoints $0$ and $r=6/7+8/q$.
+For explicit arithmetic, put $D_0=24N^3 M$ and $D_r=1176q^4N^3M$.
+Listing coefficients in descending powers of $q$, substitution gives
+\begin{align*}
+ D_0\Delta(0)&:\ (3,231,-1943,4633,-1696,-5596,1696,-128),\\
+ D_r\Delta(r)&:\ (3,-2121,-124631,780969,-1890896,2334500,\\
+ &\hspace{18mm}-1278704,-1184928,2518208,-1870208,680960,-100352).
+\end{align*}
+Both lists give positive polynomials on $q\geq1024$. For instance,
+Horner evaluation at 1024 keeps all partial values strictly positive,
+so the same holds at every larger $q$. This contradicts $\Delta(x)\leq0$
+on the entire interval $[0,r]$.
+\end{proof}
+
+\subsection{Mass on the cubes}
+For $m\in\starred$ set
+\[
+ Y(m)=q-b+\frac{2N^2}{q}f_s(m),\qquad H=\{m:\theta(m)=1\}.
+\]
+By \eqref{eq:fs} and Lemma~\ref{lem:hz},
+$Y((k+1)/k)=B_k^2$ for $k\ne0,1$, whereas
+$Y(1)=(4q^2-15q+1)/N<4q$. Put
+\[
+ P=\sum_{m\in H\setminus\{1\}}Y(m),\qquad
+ I=\sum_{\substack{m\in H\\m+1\in H}}Y(m).
+\]
+Summing the Fourier expansion on $H$ selects just the trivial and
+the two cubic characters. Hence
+\begin{equation}\label{eq:mass}
+ P=\frac N3\left(q-b+\frac{2N^2}{q}x\right)-Y(1)
+   =\frac{2N^4x+q^4-12q^3+31q^2}{3qN}>\frac{47}{52}q^2.
+\end{equation}
+Indeed substituting $x=6/7+8/q$ and subtracting $47q^2/52$ leaves
+$(q^5-53q^4-8268q^3+32448q^2-22672q+5824)/(1092q^2N)>0$.
+Again all partial Horner values at 1024 are positive.
+
+For any multiplicative character $\rho$,
+\begin{equation}\label{eq:jacobi}
+ \left|\sum_{m\ne0}\rho(m)\theta(m+1)\right|\leq\sqrt q ,
+\end{equation}
+with $\theta(0)=0$. For completeness, square the modulus and set
+the first variable equal to $t$ times the second. At $t=1$ the
+inner sum is $q-2$. At $t\ne1$ the map
+$m\mapsto(tm+1)/(m+1)$ on $K\setminus\{0,1\}$ omits exactly $1,t$,
+so the inner sum is $-1-\theta(t)$. The square is therefore
+$q-\sum_{t\ne0}\rho(t)-\sum_{t\ne0}\rho(t)\theta(t)\leq q$.
+
+The function $\1_H Y$ has an expansion with nonnegative character
+coefficients because $q-b>0$, the weights are nonnegative and
+$\1_H=(1+\theta+\ol\theta)/3$ on $\starred$. Their sum equals $Y(1)$.
+Since the term $m=1$ vanishes, \eqref{eq:jacobi} gives
+\begin{equation}\label{eq:jac2}
+ 3I-P=\sum_{m\in H}Y(m)(\theta(m+1)+\ol{\theta(m+1)})
+ \leq 2\sqrt q\,Y(1)\leq q^2/4 .
+\end{equation}
+
+\subsection{An incompatible bound from the other group}
+Define the involution $j(k)=k/(1+k)$ on $K\setminus\{0,1\}$ and
+\[
+ \mathcal D=\sum_{k\ne0,1}(B_k-B_{j(k)})^2 .
+\]
+Parseval applied to $R_w-R_{w+1}$ gives
+$4\sum_{A_1} X^2=q(2+\mathcal D)$. Indeed $w=0,1$ each contribute
+one to the squared norm, and $w=1/k$ becomes $w+1=1/j(k)$.
+By \eqref{eq:fu} and \eqref{eq:meansX},
+\[
+ \frac{q}{4}(2+\mathcal D)+qd+\frac q2d^2
+ = J(M,C,z_u)\leq J(M,C,C^2/4).
+\]
+After substitution this implies
+\begin{equation}\label{eq:upperD}
+ \mathcal D\leq\frac{(q-4)(q-2)^2}{2(q+1)}<E/2 .
+\end{equation}
+
+On the other hand, in variable $k$ the sum $P$ counts the mass $B_k^2$
+where $\theta(k)=\theta(k+1)$, and $I$ counts the portion where
+both are one. Let
+\[
+ U=\{k:\theta(k)=\theta(k+1)\ne1\},\qquad
+ V=\{k:\theta(k)=1,\ \theta(k+1)\ne1\}
+\]
+on the punctured domain $k\ne0,1$. Then $j$ exchanges $U,V$.
+Translation by one preserves $B_k^2$ by Lemma~\ref{lem:hz} and sends
+$V$ to a disjoint set outside the part counted by $P$. Thus $V$ has
+mass at most $(E-P)/2$. Using $2(a-b)^2\geq(4/3)a^2-4b^2$ gives
+\begin{align*}
+ \mathcal D&\geq 2\sum_{k\in U}(B_k-B_{j(k)})^2
+ \geq\tfrac43(P-I)-2(E-P)\\
+ &\geq\tfrac{26}9P-q^2/9-2E>q^2/2 .
+\end{align*}
+Here we used \eqref{eq:jac2}, \eqref{eq:mass} and $E=q^2-3q-2<q^2$.
+This contradicts \eqref{eq:upperD} and proves Theorem~\ref{th:main}.
+\hfill$\square$
+
+\section{Verification and scope}
+The formalization works over an arbitrary finite field equipped with
+the characteristic-two, character and phase axioms in \lean{Walsh.lean}.
+Existence in every binary dimension is part of the formalization.
+In \lean{Spread.NT.classify} the hypothesis on the cardinality is
+$|K|=2^n$ with $n\geq1$. There is no additional hypothesis concerning the
+range of Kloosterman sums. The result excludes every representation of
+$2T$ by a finite sum of real squares on the unit sphere for $n\geq3$,
+even without a degree restriction on the summands.
+
+\begin{center}
+\small\raggedright\renewcommand{\arraystretch}{1.17}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.365\linewidth}>{\raggedright\arraybackslash}p{.585\linewidth}@{}}
+\toprule
+Step & Files in \lean{Proof/Spread/}\\
+\midrule
+Born probabilities and the grouping identity &
+ \lean{Born}, \lean{MUB}, \lean{Variance}, \lean{Charts}, \lean{Rectangle}, \lean{Transform}\\
+Finite states and subfield lifting &
+ \lean{Counter}, \lean{Small}, \lean{Sixteen}, \lean{Extension}, \lean{Families}\\
+Character states and their moments &
+ \lean{CharacterState}, \lean{ThirdMoment}, \lean{Oscillator}, \lean{TorusState}, \lean{TorusMoments}\\
+Common transform and energy &
+ \lean{Helleseth}, \lean{Spectrum}, \lean{Product}, \lean{TorusSurface}, \lean{XEnergy}, \lean{TwoWeights}\\
+Contradictions and theorem &
+ \lean{OddGap}, \lean{EvenGap}, \lean{Jacobi}, \lean{Involution}, \lean{EvenUnconditional}, \lean{Threshold}\\
+\bottomrule
+\end{tabular}
+\end{center}
+The scripts \lean{binary\_examples.py}, \lean{tori.py} and \lean{endpoints.py} give independent checks on explicit small fields and on the
+endpoint arithmetic. They are not part of the formal proof. The proof
+does not compute a sharp entropy minimum in any new dimension.
+\subsection{Small values for reproducing the calculation}
+A useful way to detect a sign or normalization error is to perform the
+two triple sums directly, before invoking their reductions. The following
+values use the absolute trace. In particular $\chi(1)$ changes with
+the parity of $n$. The column headed by $\mathcal D$ uses $B_k$, including
+its sign, rather than its absolute value.
+\begin{center}
+\small
+\begin{tabular}{@{}rcrrr@{}}
+\toprule
+$q$ & Field modulus & $\chi(1)$ & $\sum_{h\ne0}X(h)^2$ & $\mathcal D$\\
+\midrule
+4  & $z^2+z+1$   & $1$ & 11 & 0\\
+8  & $z^3+z+1$   & $-1$ & 439 & 216\\
+16 & $z^4+z+1$   & $1$ & 3311 & 288\\
+32 & $z^5+z^2+1$ & $-1$ & 31711 & 1800\\
+64 & $z^6+z+1$   & $1$ & 249791 & 9936\\
+\bottomrule
+\end{tabular}
+\end{center}
+For instance $q=8$ gives $E=54$ and $qE+N=439$. The second
+Parseval identity gives $\sum_{h\in A_1}X(h)^2=436$, leaving only
+three units of energy on $A_0$. This illustrates why combining the
+two trace classes is useful. The table is an arithmetic check and
+does not enter the proof of the uniform bound.
+
+\provenance
+
+\begin{thebibliography}{9}\small
+\bibitem{WF} W. K. Wootters and B. D. Fields, Optimal state-determination by
+mutually unbiased measurements, \emph{Ann. Phys.} \textbf{191}, 363--381
+(1989). \href{https://doi.org/10.1016/0003-4916(89)90322-9}{DOI}.
+\bibitem{BBRV} S. Bandyopadhyay, P. O. Boykin, V. Roychowdhury and F. Vatan,
+A new proof for the existence of mutually unbiased bases.
+\Arx{quant-ph/0103162}.
+\bibitem{QX} M. Qi and S. Xiong, New Kloosterman sum identities from
+the Helleseth--Zinoviev result on $\mathbb Z_4$-linear Goethals codes,
+\Arx{1904.07330v1}. The first identity of Theorem~3 is used in
+Lemma~\ref{lem:hz}, with its proof supplied here.
+\bibitem{seven} \emph{Seven bits for five mutually unbiased bases in
+dimension four}, companion preprint and formalization, 2026,
+project \lean{seven-bits-mubs}, Sections 2--4.
+\end{thebibliography}
+\end{document}
